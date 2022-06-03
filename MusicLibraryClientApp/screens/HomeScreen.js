@@ -23,9 +23,9 @@ export default function HomeScreen({ navigation }) {
             {isLoading ? <ActivityIndicator /> : (
                 <FlatList
                     data={music}
-                    keyExtractor={(item) => item.id}
+                    keyExtractor={(item) => item.id.toString()}
                     renderItem={({ item }) => (
-                        <Text>{item.title}, {item.artist}</Text>
+                        <MusicItem item={item} navigation={navigation} />
                     )}
                 />
             )}
@@ -33,10 +33,40 @@ export default function HomeScreen({ navigation }) {
     )
 }
 
+function MusicItem(props) {
+    const item = props.item;
+    const navigation = props.navigation;
+
+    return (
+        <View style={[styles.musicItem, { backgroundColor: 'beige ' }]}>
+            <View style={styles.itemText}>
+                <Text>{item.title}</Text>
+                <Text>{item.artist}</Text>
+            </View>
+            <View style={{ height: 20, width: 200 }}>
+                <Button title="Edit" onPress={() =>
+                    navigation.navigate('Edit', { id: item.id })}
+                />
+            </View>
+        </View>
+    );
+}
+
 const styles = StyleSheet.create({
     container: {
         flex: 1,
         backgroundColor: '#fff',
         justifyContent: 'center',
+    },
+    musicItem: {
+        flexDirection: 'row',
+        height: 90,
+        flex: 1,
+    },
+    itemText: {
+        flex: 1,
+        marginTop: 5,
+        marginLeft: 20,
+        backgroundColor: 'purple',
     },
 });

@@ -15,6 +15,14 @@ export function getMusicFromApi() {
         });
 }
 
+// /api/music?id=5
+export function getMusicByIdFromApi(musicId) {
+    const fullUrl = new URL('/api/music', baseUrl);
+    fullUrl.searchParams.append('id', musicId);
+
+    return fetch(fullUrl).then((response) => response.json());
+}
+
 export function postMusicToApi(title, duration, artist) {
     const relUrl = '/api/music';
 
@@ -30,4 +38,31 @@ export function postMusicToApi(title, duration, artist) {
                 artist: artist
             })
         });
+}
+
+export function updateMusicToApi(musicToUpdate) {
+    const { id, title, duration, artist, genreId } = musicToUpdate;
+
+    const fullUrl = new URL('/api/music', baseUrl);
+
+    return fetch(fullUrl, {
+        method: 'PUT',
+        headers: {
+            Accept: 'application/json',
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            id: id,
+            title: title,
+            duration: duration,
+            artist: artist,
+            genreId: genreId
+        })
+    });
+}
+
+export function getGenresFromApi() {
+    const fullUrl = new URL('/api/genres', baseUrl);
+
+    return fetch(fullUrl).then((response) => response.json());
 }
