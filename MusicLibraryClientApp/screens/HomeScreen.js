@@ -12,7 +12,7 @@ export default function HomeScreen({ navigation }) {
 
     useFocusEffect(React.useCallback(() => {
         getMusicFromApi()
-            .then((data) => setMusic(data.d))
+            .then((data) => setMusic(data))
             .catch((error) => { console.error(error) })
             .finally(() => setIsLoading(false));
     }, []));
@@ -23,9 +23,9 @@ export default function HomeScreen({ navigation }) {
             {isLoading ? <ActivityIndicator /> : (
                 <FlatList
                     data={music}
-                    keyExtractor={(item) => item.Id}
+                    keyExtractor={(item) => item.id}
                     renderItem={({ item }) => (
-                        <Text>{item.Title}, {item.Artist}</Text>
+                        <Text>{item.title}, {item.artist}</Text>
                     )}
                 />
             )}

@@ -1,14 +1,9 @@
-const baseUrl = 'http://localhost:5298';
+const baseUrl = 'http://localhost:3000';
 
 export function getMusicFromApi() {
-    const relUrl = '/MusicLibraryWebService.asmx/GetLibrary';
+    const relUrl = '/api/music/all';
 
-    return fetch(new URL(relUrl, baseUrl),
-        {
-            headers: {
-                'Content-Type': 'application/json'
-            },
-        })
+    return fetch(new URL(relUrl, baseUrl))
         .then((response) => {
             // Check if the response returned was free of errors
             if (response.ok) {
@@ -21,7 +16,7 @@ export function getMusicFromApi() {
 }
 
 export function postMusicToApi(title, duration, artist) {
-    const relUrl = '/MusicLibraryWebService.asmx/AddMusic';
+    const relUrl = '/api/music';
 
     return fetch(new URL(relUrl, baseUrl),
         {
