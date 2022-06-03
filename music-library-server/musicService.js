@@ -14,17 +14,18 @@ function getById(id) {
     return null;
 }
 
-function addMusic(title, duration, artist) {
-    const music = {
-        id: getNextId(),
-        title: title,
-        duration: duration,
-        artist: artist
-    };
+function addMusic(music) {
+    music.id = getNextId();
+    music.genreId = 0;
 
     musicData.push(music);
+}
 
-    return music;
+function updateMusic(music) {
+    const musicIndex = musicData.findIndex((m) => m.id === music.id);
+    if (musicIndex != -1) {
+        musicData[musicIndex] = music;
+    }
 }
 
 
@@ -39,3 +40,4 @@ function getNextId() {
 module.exports.getAll = getAll;
 module.exports.getById = getById;
 module.exports.addMusic = addMusic;
+module.exports.updateMusic = updateMusic;

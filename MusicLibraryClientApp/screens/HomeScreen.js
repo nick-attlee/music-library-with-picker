@@ -43,7 +43,7 @@ function MusicItem(props) {
                 <Text>{item.title}</Text>
                 <Text>{item.artist}</Text>
             </View>
-            <View style={{ height: 20, width: 200 }}>
+            <View style={{ width: 200 }}>
                 <Button title="Edit" onPress={() =>
                     navigation.navigate('Edit', { id: item.id })}
                 />
@@ -62,11 +62,12 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         height: 90,
         flex: 1,
+        paddingTop: 5,
     },
     itemText: {
         flex: 1,
-        marginTop: 5,
-        marginLeft: 20,
+        paddingLeft: 10,
+        marginRight: 5,
         backgroundColor: 'purple',
     },
 });
