@@ -12,11 +12,9 @@ export default function CreateScreen({ navigation }) {
         const durationNum = convertToInt(duration);
 
         postMusicToApi(title, durationNum, artist)
-        .then(response => {
+        .then(() => {
             // If the submission worked, redirect to home screen
-            if (response.ok) {
-                navigation.navigate('Home');
-            }
+            navigation.navigate('Home');
         })
         .catch((error) => {
             console.error(error);

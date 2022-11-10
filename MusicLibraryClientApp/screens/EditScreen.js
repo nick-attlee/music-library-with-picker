@@ -18,8 +18,8 @@ export default function EditScreen({ navigation, route }) {
     useFocusEffect(
         React.useCallback(() => {
             getMusicByIdFromApi(id)
-                .then((json) => {
-                    const music = json;
+                .then((data) => {
+                    const music = data;
 
                     setTitle(music.title);
                     setDuration(music.duration);
@@ -38,7 +38,7 @@ export default function EditScreen({ navigation, route }) {
                 .then((data => setGenres(data)))
                 .catch((error) => console.error(error));
         }, [])
-    )
+    );
 
     const saveMusic = function () {
         const music = {
@@ -50,13 +50,9 @@ export default function EditScreen({ navigation, route }) {
         };
 
         updateMusicToApi(music)
-            // If everything goes well, navigate back to 'Home'
-            .then(response => {
-                if (response.ok) {
-                    navigation.navigate('Home');
-                } else {
-                    console.log('Something went wrong!');
-                }
+            .then(() => {
+                // If everything goes well, navigate back to 'Home'
+                navigation.navigate('Home');
             })
             .catch((error) => {
                 console.error(error);
@@ -97,7 +93,7 @@ export default function EditScreen({ navigation, route }) {
                 title="Update Music"
             />
         </View>
-    )
+    );
 }
 
 const styles = StyleSheet.create({

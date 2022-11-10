@@ -11,10 +11,24 @@ export default function HomeScreen({ navigation }) {
     const [isLoading, setIsLoading] = useState(true);
 
     useFocusEffect(React.useCallback(() => {
-        getMusicFromApi()
-            .then((data) => setMusic(data))
-            .catch((error) => { console.error(error) })
-            .finally(() => setIsLoading(false));
+        async function fetchData() {
+            try {
+                const data = await getMusicFromApi();
+                setMusic(data);
+            } catch (error) {
+                console.error(error);
+            } finally {
+                setIsLoading(false);
+            }
+        }
+
+        fetchData();
+        
+        // Old version using promises
+        // getMusicFromApi()
+        //     .then((data) => setMusic(data))
+        //     .catch((error) => { console.error(error) })
+        //     .finally(() => setIsLoading(false));
     }, []));
 
     return (

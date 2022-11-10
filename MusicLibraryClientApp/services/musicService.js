@@ -37,6 +37,12 @@ export function postMusicToApi(title, duration, artist) {
                 duration: duration,
                 artist: artist
             })
+        }).then(response => {
+            if (response.ok) {
+                
+            } else {
+                return Promise.reject(new Error('Did not save music correctly!'));
+            }
         });
 }
 
@@ -58,6 +64,12 @@ export function updateMusicToApi(musicToUpdate) {
             artist: artist,
             genreId: genreId
         })
+    }).then(response => {
+        if (response.ok) {
+            
+        } else {
+            return Promise.reject(new Error('Did not save music correctly!'));
+        }
     });
 }
 
