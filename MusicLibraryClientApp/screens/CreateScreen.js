@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { View, Button, StyleSheet, TextInput } from 'react-native';
-import { postMusicToApi } from '../services/musicService';
+import { useFocusEffect } from '@react-navigation/native';
+import { Picker } from '@react-native-picker/picker';
+import { getGenresFromApi, postMusicToApi } from '../services/musicService';
 
 
 export default function CreateScreen({ navigation }) {
@@ -8,10 +10,13 @@ export default function CreateScreen({ navigation }) {
     const [duration, setDuration] = useState('');
     const [artist, setArtist] = useState('');
 
+    const [genreId, setGenreId] = useState(0);
+    const [genres, setGenres] = useState([]);
+
     const saveMusic = function() {
         const durationNum = convertToInt(duration);
 
-        postMusicToApi(title, durationNum, artist)
+        postMusicToApi(title, durationNum, artist, genreId)
         .then(() => {
             // If the submission worked, redirect to home screen
             navigation.navigate('Home');
@@ -21,6 +26,14 @@ export default function CreateScreen({ navigation }) {
         });
     }
 
+    useFocusEffect(
+        React.useCallback(() => {
+            getGenresFromApi()
+                .then((data => setGenres(data)))
+                .catch((error) => console.error(error));
+        }, [])
+    );
+
     return (
         <View style={styles.container}>
             <TextInput placeholder="Enter title" value={title}
@@ -29,6 +42,17 @@ export default function CreateScreen({ navigation }) {
                 onChangeText={(text) => setDuration(text)}/>
             <TextInput placeholder="Enter artist" value={artist}
                 onChangeText={(text) => setArtist(text)}/>
+            <Picker
+                selectedValue={genreId}
+                onValueChange={(itemValue, itemIndex) =>
+                    setGenreId(itemValue)
+                }
+            >
+                <Picker.Item label="Please select..." value="0" />
+                {genres.map((g) =>
+                    <Picker.Item key={g.id} label={g.name} value={g.id} />
+                )}
+            </Picker>
             <Button
                 onPress={(e) => saveMusic()}
                 title="Add Music"

@@ -23,7 +23,7 @@ export function getMusicByIdFromApi(musicId) {
     return fetch(fullUrl).then((response) => response.json());
 }
 
-export function postMusicToApi(title, duration, artist) {
+export function postMusicToApi(title, duration, artist, genreId) {
     const relUrl = '/api/music';
 
     return fetch(new URL(relUrl, baseUrl),
@@ -35,7 +35,8 @@ export function postMusicToApi(title, duration, artist) {
             body: JSON.stringify({
                 title: title,
                 duration: duration,
-                artist: artist
+                artist: artist,
+                genreId: genreId
             })
         }).then(response => {
             if (response.ok) {
@@ -73,8 +74,13 @@ export function updateMusicToApi(musicToUpdate) {
     });
 }
 
-export function getGenresFromApi() {
+export async function getGenresFromApi() {
     const fullUrl = new URL('/api/genres', baseUrl);
 
-    return fetch(fullUrl).then((response) => response.json());
+    const response = await fetch(fullUrl);
+
+    return response.json();
+
+    // Old code
+    // return fetch(fullUrl).then((response) => response.json());
 }

@@ -6,7 +6,7 @@ import { getGenresFromApi, getMusicByIdFromApi, updateMusicToApi } from '../serv
 
 
 export default function EditScreen({ navigation, route }) {
-    const id = route.params.id;
+    const musicId = route.params.id;
 
     const [title, setTitle] = useState('');
     const [duration, setDuration] = useState(60);
@@ -15,21 +15,44 @@ export default function EditScreen({ navigation, route }) {
     const [genreId, setGenreId] = useState(0);
     const [genres, setGenres] = useState([]);
 
+    function setMusic(music) {
+        setTitle(music.title);
+        setDuration(music.duration);
+        setArtist(music.artist);
+        setGenreId(music.genreId);
+    }
+
     useFocusEffect(
         React.useCallback(() => {
-            getMusicByIdFromApi(id)
-                .then((data) => {
-                    const music = data;
+            let isActive = true;
 
-                    setTitle(music.title);
-                    setDuration(music.duration);
-                    setArtist(music.artist);
-                    setGenreId(music.genreId);
-                })
-                .catch((error) => {
+            async function fetchMusic() {
+                try {
+                    const music = await getMusicByIdFromApi(musicId);
+
+                    if (isActive) {
+                        setMusic(music);
+                    }
+                } catch (error) {
                     console.error(error);
-                });
-        }, [])
+                }
+            }
+
+            fetchMusic();
+
+            return () => {
+                isActive = false;
+            };
+
+            // Old version using promises
+            // getMusicByIdFromApi(musicId)
+            //     .then((data) => {
+            //         setMusic(data);
+            //     })
+            //     .catch((error) => {
+            //         console.error(error);
+            //     });
+        }, [musicId])
     );
 
     useFocusEffect(
@@ -42,7 +65,7 @@ export default function EditScreen({ navigation, route }) {
 
     const saveMusic = function () {
         const music = {
-            id,
+            id: musicId,
             title,
             duration,
             artist,
