@@ -42,14 +42,14 @@ app.get('/api/music', (req, res) => {
 
 app.post('/api/music', (req, res) => {
     // Code is optimistic and assumes the body will have all the necessary data
-    const { title, duration, artist } = req.body;
+    const { title, duration, artist, genreId } = req.body;
 
     const music = {
         id: 0,
         title: title,
         duration: duration,
         artist: artist,
-        genreId: 0
+        genreId: genreId
     };
 
     musicService.addMusic(music);

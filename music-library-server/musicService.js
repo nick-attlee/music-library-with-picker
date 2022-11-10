@@ -16,7 +16,6 @@ function getById(id) {
 
 function addMusic(music) {
     music.id = getNextId();
-    music.genreId = 0;
 
     musicData.push(music);
 }
