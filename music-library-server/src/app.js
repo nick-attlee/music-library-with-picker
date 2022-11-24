@@ -1,6 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 const musicService = require('./musicService.js');
+const genreService = require('./genreService.js');
 const app = express();
 const port = 3000;
 
@@ -80,17 +81,7 @@ app.put('/api/music', (req, res) => {
 });
 
 app.get('/api/genres', (req, res) => {
-    // Using hard-coded genres, could move this to a separate module at some point
-    const genres = [
-        {
-            id: 1,
-            name: 'Classical'
-        },
-        {
-            id: 2,
-            name: 'Indie Rock'
-        }
-    ];
+    const genres = genreService.getAll();
 
     res.json(genres);
 });
