@@ -6,6 +6,10 @@ const genres = [
     {
         id: 2,
         name: 'Indie Rock'
+    },
+    {
+        id: 3,
+        name: 'Space Rock'
     }
 ];
 

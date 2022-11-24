@@ -15,7 +15,21 @@ app.get('/', (req, res) => {
 
 app.get('/api/music/all', (req, res) => {
     const data = musicService.getAll();
-    res.json(data);
+    const result = data.map((music) => {
+        const genre = genreService.getById(music.genreId);
+
+        return {
+            id: music.id,
+            title: music.title,
+            duration: music.duration,
+            artist: music.artist,
+            genre: {
+                id: genre.id,
+                name: genre.name
+            }
+        };
+    });
+    res.json(result);
 });
 
 app.get('/api/music', (req, res) => {
@@ -35,7 +49,18 @@ app.get('/api/music', (req, res) => {
     const music = musicService.getById(id);
 
     if (music !== null) {
-        res.json(music);
+        const genre = genreService.getById(music.genreId);
+        
+        res.json({
+            id: music.id,
+            title: music.title,
+            duration: music.duration,
+            artist: music.artist,
+            genre: {
+                id: genre.id,
+                name: genre.name
+            }
+        });
     } else {
         res.status(404).send(`The music with an id of ${id} could not be found!`);
     }
