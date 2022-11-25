@@ -19,7 +19,7 @@ export default function EditScreen({ navigation, route }) {
         setTitle(music.title);
         setDuration(music.duration);
         setArtist(music.artist);
-        setGenreId(music.genreId);
+        setGenreId(music.genre.id);
     }
 
     useFocusEffect(
@@ -123,7 +123,8 @@ const styles = StyleSheet.create({
     container: {
         flex: 1,
         backgroundColor: '#fff',
-        justifyContent: 'center',
+        paddingLeft: 5,
+        paddingRight: 5,
     },
 });
 

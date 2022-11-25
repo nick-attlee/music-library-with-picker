@@ -54,10 +54,15 @@ function MusicItem(props) {
     return (
         <View style={[styles.musicItem, { backgroundColor: 'beige ' }]}>
             <View style={styles.itemText}>
-                <Text>{item.title}</Text>
-                <Text>{item.artist}</Text>
+                <View>
+                    <Text style={{ fontSize: 14, fontWeight: 'bold' }}>{item.title}</Text>
+                </View>
+                <View style={{ flexDirection: 'row' }}>
+                    <Text>{item.artist}</Text>
+                    <Text style={{ marginLeft: 10 }}>{item.genre.name}</Text>
+                </View>
             </View>
-            <View style={{ width: 200 }}>
+            <View style={{ width: 75 }}>
                 <Button title="Edit" onPress={() =>
                     navigation.navigate('Edit', { id: item.id })}
                 />
@@ -70,17 +75,19 @@ const styles = StyleSheet.create({
     container: {
         flex: 1,
         backgroundColor: '#fff',
-        justifyContent: 'center',
+        paddingLeft: 5,
+        paddingRight: 5,
     },
     musicItem: {
         flexDirection: 'row',
-        height: 90,
-        flex: 1,
+        height: 50,
         paddingTop: 5,
     },
     itemText: {
         flex: 1,
+        flexDirection: 'column',
         paddingLeft: 10,
+        paddingTop: 2,
         marginRight: 5,
         backgroundColor: 'purple',
     },
