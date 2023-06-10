@@ -9,7 +9,7 @@ export default function EditScreen({ navigation, route }) {
     const musicId = route.params.id;
 
     const [title, setTitle] = useState('');
-    const [duration, setDuration] = useState(60);
+    const [duration, setDuration] = useState('');
     const [artist, setArtist] = useState('');
 
     const [genreId, setGenreId] = useState(0);
@@ -17,7 +17,7 @@ export default function EditScreen({ navigation, route }) {
 
     function setMusic(music) {
         setTitle(music.title);
-        setDuration(music.duration);
+        setDuration(music.duration.toString());
         setArtist(music.artist);
         setGenreId(music.genre.id);
     }
@@ -64,10 +64,12 @@ export default function EditScreen({ navigation, route }) {
     );
 
     const saveMusic = function () {
+        const durationNum = convertToInt(duration);
+
         const music = {
             id: musicId,
             title,
-            duration,
+            duration: durationNum,
             artist,
             genreId
         };
@@ -117,6 +119,16 @@ export default function EditScreen({ navigation, route }) {
             />
         </View>
     );
+}
+
+function convertToInt(text) {
+    const num = parseInt(text, 10);
+    if (isNaN(num)) {
+        return 0;
+    }
+    else {
+        return num;
+    }
 }
 
 const styles = StyleSheet.create({
