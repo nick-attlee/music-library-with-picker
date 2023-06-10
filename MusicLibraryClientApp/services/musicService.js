@@ -1,4 +1,6 @@
-const baseUrl = 'http://localhost:3000';
+import { Platform } from 'react-native';
+
+const baseUrl = getServerAddress();
 
 export function getMusicFromApi() {
     const relUrl = '/api/music/all';
@@ -10,7 +12,7 @@ export function getMusicFromApi() {
                 // Convert body data from json text to in-memory objects
                 return response.json();
             }
-            
+
             return Promise.reject('There was some error getting data from the service')
         });
 }
@@ -40,7 +42,7 @@ export function postMusicToApi(title, duration, artist, genreId) {
             })
         }).then(response => {
             if (response.ok) {
-                
+
             } else {
                 return Promise.reject(new Error('Did not save music correctly!'));
             }
@@ -67,7 +69,7 @@ export function updateMusicToApi(musicToUpdate) {
         })
     }).then(response => {
         if (response.ok) {
-            
+
         } else {
             return Promise.reject(new Error('Did not save music correctly!'));
         }
@@ -83,4 +85,14 @@ export async function getGenresFromApi() {
 
     // Old code
     // return fetch(fullUrl).then((response) => response.json());
+}
+
+function getServerAddress() {
+    if (Platform.OS === "web") {
+        return 'http://localhost:3000'
+    } else if (Platform.OS === "android") {
+        return 'http://10.0.2.2:3000'
+    } else {
+        throw new Error("Unsupported mobile platform!");
+    }
 }
