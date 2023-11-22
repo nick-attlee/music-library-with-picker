@@ -94,7 +94,7 @@ export default function EditScreen({ navigation, route }) {
             <TextInput
                 placeholder="Please enter song duration"
                 value={duration}
-                onChangeText={(text) => setDuration(parseInt(text))}
+                onChangeText={(text) => setDuration(text)}
             />
             <TextInput
                 placeholder="Please enter song artist"
