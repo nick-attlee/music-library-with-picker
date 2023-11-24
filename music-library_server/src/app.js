@@ -15,21 +15,7 @@ app.get('/', (req, res) => {
 
 app.get('/api/music/all', (req, res) => {
     const data = musicService.getAll();
-    const result = data.map((music) => {
-        const genre = genreService.getById(music.genreId);
-
-        return {
-            id: music.id,
-            title: music.title,
-            duration: music.duration,
-            artist: music.artist,
-            genre: {
-                id: genre.id,
-                name: genre.name
-            }
-        };
-    });
-    res.json(result);
+    res.json(data);
 });
 
 app.get('/api/music', (req, res) => {
@@ -45,24 +31,13 @@ app.get('/api/music', (req, res) => {
         // No point executing the remaining handler code so leave the function early
         return;
     }
-    
+
     const music = musicService.getById(id);
 
-    if (music !== null) {
-        const genre = genreService.getById(music.genreId);
-        
-        res.json({
-            id: music.id,
-            title: music.title,
-            duration: music.duration,
-            artist: music.artist,
-            genre: {
-                id: genre.id,
-                name: genre.name
-            }
-        });
-    } else {
+    if (music === null) {
         res.status(404).send(`The music with an id of ${id} could not be found!`);
+    } else {
+        res.json(music);
     }
 });
 
@@ -70,19 +45,28 @@ app.post('/api/music', (req, res) => {
     // Code is optimistic and assumes the body will have all the necessary data
     const { title, duration, artist, genreId } = req.body;
 
-    const music = {
-        id: 0,
-        title: title,
-        duration: duration,
-        artist: artist,
-        genreId: genreId
-    };
+    const genre = genreService.getById(genreId);
 
-    musicService.addMusic(music);
+    if (genre === null) {
+        res.status(400).send(`The genre with an id of ${genreId} could not be found!`)
+    } else {
+        const music = {
+            id: 0,
+            title: title,
+            duration: duration,
+            artist: artist,
+            genre: {
+                id: genre.id,
+                name: genre.name
+            }
+        };
 
-    res.status(201);
-    res.location(`/api/music?id=${music.id}`);
-    res.send();
+        musicService.addMusic(music);
+
+        res.status(201);
+        res.location(`/api/music?id=${music.id}`);
+        res.send();        
+    }
 });
 
 app.put('/api/music', (req, res) => {
@@ -90,15 +74,21 @@ app.put('/api/music', (req, res) => {
     const { id, title, duration, artist, genreId } = req.body;
 
     const music = musicService.getById(id);
+    const genre = genreService.getById(genreId);
 
     if (music === null) {
         res.status(404).send(`The music with an id of ${id} could not be found!`);
+    } else if (genre === null) {
+        res.status(400).send(`The genre with an id of ${genreId} could not be found!`)
     } else {
         // Update all the fields on the music object
         music.title = title;
         music.duration = duration;
         music.artist = artist;
-        music.genreId = genreId;
+        music.genre = {
+            id: genre.id,
+            name: genre.name
+        };
 
         musicService.updateMusic(music);
         res.send();
