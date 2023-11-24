@@ -54,13 +54,11 @@ function MusicItem(props) {
     return (
         <View style={[styles.musicItem, { backgroundColor: 'beige ' }]}>
             <View style={styles.itemText}>
-                <View>
-                    <Text style={{ fontSize: 14, fontWeight: 'bold' }}>{item.title}</Text>
-                </View>
-                <View style={{ flexDirection: 'row' }}>
-                    <Text>{item.artist}</Text>
-                    <Text style={{ marginLeft: 10 }}>{item.genre.name}</Text>
-                </View>
+                <Text style={{ fontSize: 16, color: "white", fontWeight: 'bold' }}>{item.title}</Text>
+                <Text style={{ fontSize: 14, color: "white" }}>
+                    <Text>{item.artist} - </Text>
+                    <Text>{item.genre.name}</Text>
+                </Text>
             </View>
             <View style={{ width: 75 }}>
                 <Button title="Edit" onPress={() =>
@@ -80,13 +78,13 @@ const styles = StyleSheet.create({
     },
     musicItem: {
         flexDirection: 'row',
-        height: 50,
+        height: 90,
         paddingTop: 5,
     },
     itemText: {
         flex: 1,
         flexDirection: 'column',
-        paddingLeft: 10,
+        paddingLeft: 5,
         paddingTop: 2,
         marginRight: 5,
         backgroundColor: 'purple',
