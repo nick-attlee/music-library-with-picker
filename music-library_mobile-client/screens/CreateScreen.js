@@ -19,7 +19,7 @@ export default function CreateScreen({ navigation }) {
         postMusicToApi(title, durationNum, artist, genreId)
         .then(() => {
             // If the submission worked, redirect to home screen
-            navigation.navigate('Home');
+            navigation.popTo('Home');
         })
         .catch((error) => {
             console.error(error);

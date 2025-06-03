@@ -77,7 +77,7 @@ export default function EditScreen({ navigation, route }) {
         updateMusicToApi(music)
             .then(() => {
                 // If everything goes well, navigate back to 'Home'
-                navigation.navigate('Home');
+                navigation.popTo('Home');
             })
             .catch((error) => {
                 console.error(error);
