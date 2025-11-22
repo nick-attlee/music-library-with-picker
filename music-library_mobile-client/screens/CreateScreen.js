@@ -13,17 +13,17 @@ export default function CreateScreen({ navigation }) {
     const [genreId, setGenreId] = useState(0);
     const [genres, setGenres] = useState([]);
 
-    const saveMusic = function() {
+    const saveMusic = function () {
         const durationNum = convertToInt(duration);
 
         postMusicToApi(title, durationNum, artist, genreId)
-        .then(() => {
-            // If the submission worked, redirect to home screen
-            navigation.popTo('Home');
-        })
-        .catch((error) => {
-            console.error(error);
-        });
+            .then(() => {
+                // If the submission worked, redirect to home screen
+                navigation.popTo('Home');
+            })
+            .catch((error) => {
+                console.error(error);
+            });
     }
 
     useFocusEffect(
@@ -37,11 +37,11 @@ export default function CreateScreen({ navigation }) {
     return (
         <View style={styles.container}>
             <TextInput placeholder="Enter title" value={title}
-                onChangeText={(text) => setTitle(text)}/>
+                onChangeText={(text) => setTitle(text)} />
             <TextInput placeholder="Enter duration" value={duration}
-                onChangeText={(text) => setDuration(text)}/>
+                inputMode='numeric' onChangeText={(text) => setDuration(text)} />
             <TextInput placeholder="Enter artist" value={artist}
-                onChangeText={(text) => setArtist(text)}/>
+                onChangeText={(text) => setArtist(text)} />
             <Picker
                 selectedValue={genreId}
                 onValueChange={(itemValue, itemIndex) =>
