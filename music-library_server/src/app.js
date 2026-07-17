@@ -3,7 +3,7 @@ const cors = require('cors');
 const musicService = require('./musicService.js');
 const genreService = require('./genreService.js');
 const app = express();
-const port = 3000;
+const port = normalizePort(process.env.PORT || '3000');
 
 app.use(cors());
 
@@ -65,7 +65,7 @@ app.post('/api/music', (req, res) => {
 
         res.status(201);
         res.location(`/api/music?id=${music.id}`);
-        res.send();        
+        res.send();
     }
 });
 
@@ -104,3 +104,23 @@ app.get('/api/genres', (req, res) => {
 app.listen(port, () => {
     console.log(`Music Library API Server listening on port ${port}`);
 });
+
+/**
+ * Normalize a port into a number, string, or false.
+ */
+
+function normalizePort(val) {
+    var port = parseInt(val, 10);
+
+    if (isNaN(port)) {
+        // named pipe
+        return val;
+    }
+
+    if (port >= 0) {
+        // port number
+        return port;
+    }
+
+    return false;
+}
